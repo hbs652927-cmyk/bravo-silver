@@ -418,7 +418,7 @@
 
   /* ===== Gallery (활동 현장 · 안내 자료) ===== */
   .gallery-top{display:grid;grid-template-columns:1.42fr 1fr;gap:22px;align-items:stretch}
-  .gallery-docs{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:22px}
+  .gallery-docs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
   .shot{
     display:flex;flex-direction:column;gap:14px;margin:0;
     background:var(--white);border:1px solid var(--line-soft);border-radius:var(--radius-l);
@@ -433,8 +433,9 @@
   .shot-btn img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
   .shot:hover .shot-btn img{transform:scale(1.025)}
   .shot--main .shot-btn{aspect-ratio:4/3}
-  .shot--doc .shot-btn{background:#fff;display:flex;align-items:center;justify-content:center;padding:16px;border:1px solid var(--line-soft)}
-  .shot--doc .shot-btn img{object-fit:contain;height:440px;transition:transform .45s ease}
+  .shot--doc .shot-btn{background:var(--ivory);display:flex;align-items:center;justify-content:center;padding:14px;border:1px solid var(--line-soft)}
+  .shot--doc .shot-btn img{object-fit:contain;height:440px;transition:transform .45s ease;box-shadow:0 8px 20px -14px rgba(30,36,33,.5)}
+  .shot--doc .shot-hint{top:10px;right:10px;bottom:auto;padding:6px 11px;font-size:.74rem}
   .shot-hint{
     position:absolute;right:12px;bottom:12px;z-index:2;
     display:inline-flex;align-items:center;gap:6px;
@@ -487,9 +488,19 @@
   .zoom-close svg{width:14px;height:14px}
   .zoom-close:hover{background:rgba(255,255,255,.24)}
 
+  .info-plate{
+    display:flex;flex-direction:column;justify-content:center;gap:14px;
+    background:var(--amber-soft);border:1px solid rgba(217,130,43,.28);border-radius:var(--radius-l);
+    padding:30px 26px;
+  }
+  .info-plate .shot-tag{background:#fff;margin-bottom:0}
+  .info-plate h3{font-size:1.1rem;font-weight:800;letter-spacing:-.03em;line-height:1.5;color:#7A4410}
+  .info-plate p{font-size:.92rem;line-height:1.72;color:#8A5A2A;font-weight:600}
+  .info-plate .btn{align-self:flex-start;margin-top:4px}
+
   @media (max-width:1080px){
     .gallery-top{grid-template-columns:1fr;gap:18px}
-    .gallery-docs{gap:18px}
+    .gallery-docs{grid-template-columns:repeat(2,1fr)}
     .shot--doc .shot-btn img{height:400px}
   }
   @media (max-width:720px){
@@ -1010,6 +1021,16 @@
             <span>율동 · 신체 · 인지 · 미술을 담은 인지음악 교재입니다.</span>
           </figcaption>
         </figure>
+
+        <div class="info-plate">
+          <span class="shot-tag">상담 안내</span>
+          <h3>수업 자료와 활동 사진은<br />상담 때 함께 보여 드립니다</h3>
+          <p>기관의 대상과 일정에 맞춘 수업 제안과 함께, 현장 사진·교재 자료를 준비해 드립니다.</p>
+          <a class="btn btn--primary btn--sm" href="tel:010-3287-1007">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.9v2.6a2 2 0 0 1-2.2 2 19.6 19.6 0 0 1-8.5-3 19.3 19.3 0 0 1-6-6 19.6 19.6 0 0 1-3-8.6A2 2 0 0 1 3.3 2H6a2 2 0 0 1 2 1.7c.1 1.1.4 2.1.7 3.1a2 2 0 0 1-.5 2.1L7.1 10a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c1 .4 2 .6 3.1.7a2 2 0 0 1 1.7 2z"/></svg>
+            <span class="num">010-3287-1007</span>
+          </a>
+        </div>
       </div>
     </div>
   </section>
