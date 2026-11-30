@@ -41,7 +41,11 @@
   "description": "주간보호센터·요양시설·노인복지관·경로당 등 어르신이 계신 곳으로 찾아가는 시니어 맞춤형 수업 전문교육기관입니다. 전문 강사진 파견, 훌라라 봉사단 무료공연, 생일상·현수막 무료 대여.",
   "url": "https://hbs652927-cmyk.github.io/bravo-silver/",
   "logo": "https://hbs652927-cmyk.github.io/bravo-silver/og-image.png",
-  "image": "https://hbs652927-cmyk.github.io/bravo-silver/og-image.png",
+  "image": [
+    "https://hbs652927-cmyk.github.io/bravo-silver/og-image.png",
+    "https://hbs652927-cmyk.github.io/bravo-silver/images/hoolala-volunteer.jpg",
+    "https://hbs652927-cmyk.github.io/bravo-silver/images/bravo-flyer.jpg"
+  ],
   "telephone": "+82-10-3287-1007",
   "areaServed": { "@type": "Country", "name": "대한민국" },
   "founder": { "@type": "Person", "name": "홍병식", "jobTitle": "대표" },
@@ -412,6 +416,89 @@
   .channel span{font-size:.82rem;color:var(--ink-55);font-weight:600;line-height:1.5}
   .channel .arrow{margin-left:auto;color:var(--ink-55)}
 
+  /* ===== Gallery (활동 현장 · 안내 자료) ===== */
+  .gallery-top{display:grid;grid-template-columns:1.42fr 1fr;gap:22px;align-items:stretch}
+  .gallery-docs{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:22px}
+  .shot{
+    display:flex;flex-direction:column;gap:14px;margin:0;
+    background:var(--white);border:1px solid var(--line-soft);border-radius:var(--radius-l);
+    padding:12px 12px 6px;box-shadow:var(--shadow-sm);
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .shot:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:rgba(29,77,59,.2)}
+  .shot-btn{
+    position:relative;display:block;width:100%;border-radius:18px;overflow:hidden;
+    background:var(--green-50);cursor:zoom-in;padding:0;
+  }
+  .shot-btn img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+  .shot:hover .shot-btn img{transform:scale(1.025)}
+  .shot--main .shot-btn{aspect-ratio:4/3}
+  .shot--doc .shot-btn{background:#fff;display:flex;align-items:center;justify-content:center;padding:16px;border:1px solid var(--line-soft)}
+  .shot--doc .shot-btn img{object-fit:contain;height:440px;transition:transform .45s ease}
+  .shot-hint{
+    position:absolute;right:12px;bottom:12px;z-index:2;
+    display:inline-flex;align-items:center;gap:6px;
+    background:rgba(16,40,31,.78);color:#fff;border-radius:999px;padding:7px 13px;
+    font-size:.78rem;font-weight:700;letter-spacing:0;backdrop-filter:blur(4px);
+  }
+  .shot-hint svg{width:14px;height:14px}
+  .shot figcaption{display:flex;flex-direction:column;gap:4px;padding:2px 8px 10px}
+  .shot-tag{
+    display:inline-flex;align-self:flex-start;font-size:.74rem;font-weight:800;letter-spacing:.02em;
+    color:var(--amber-600);background:var(--amber-soft);padding:4px 10px;border-radius:999px;margin-bottom:4px;
+  }
+  .shot figcaption strong{font-size:1.06rem;font-weight:800;letter-spacing:-.02em;line-height:1.45}
+  .shot figcaption span{font-size:.9rem;color:var(--ink-55);font-weight:600;line-height:1.6}
+
+  .brand-plate{
+    position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:16px;
+    background:linear-gradient(155deg,var(--green),var(--green-900));color:#fff;
+    border-radius:var(--radius-l);padding:32px 30px;box-shadow:var(--shadow-md);
+  }
+  .brand-plate::before{
+    content:"";position:absolute;right:-70px;top:-80px;width:240px;height:240px;border-radius:50%;
+    background:radial-gradient(circle at 50% 50%, rgba(217,130,43,.35), rgba(217,130,43,0) 68%);
+    pointer-events:none;
+  }
+  .brand-plate-logo{
+    position:relative;width:132px;height:132px;border-radius:22px;background:#fff;padding:10px;
+    box-shadow:0 18px 34px -22px rgba(0,0,0,.9);
+  }
+  .brand-plate-logo img{display:block;width:100%;height:100%;object-fit:contain}
+  .brand-plate .shot-tag{position:relative;background:rgba(255,255,255,.14);color:#F0B071;margin-bottom:2px}
+  .brand-plate h3{position:relative;font-size:1.22rem;font-weight:800;letter-spacing:-.03em;line-height:1.45}
+  .brand-plate p{position:relative;font-size:.93rem;line-height:1.72;color:rgba(255,255,255,.78);font-weight:500}
+
+  .zoom{
+    border:0;padding:0;background:transparent;color:#fff;max-width:min(1080px,94vw);
+    max-height:92vh;margin:auto;overflow:visible;
+  }
+  .zoom::backdrop{background:rgba(10,26,20,.95);backdrop-filter:blur(3px)}
+  .zoom img{
+    display:block;width:auto;height:auto;max-width:min(1080px,94vw);max-height:78vh;
+    margin:0 auto;border-radius:16px;background:#fff;
+  }
+  .zoom p{margin:16px 0 0;text-align:center;font-size:.98rem;font-weight:700;color:rgba(255,255,255,.9)}
+  .zoom-close{
+    position:fixed;right:20px;top:20px;z-index:5;display:inline-flex;align-items:center;gap:7px;
+    background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4);
+    border-radius:999px;padding:10px 18px;font-size:.9rem;font-weight:700;
+  }
+  .zoom-close svg{width:14px;height:14px}
+  .zoom-close:hover{background:rgba(255,255,255,.24)}
+
+  @media (max-width:1080px){
+    .gallery-top{grid-template-columns:1fr;gap:18px}
+    .gallery-docs{gap:18px}
+    .shot--doc .shot-btn img{height:400px}
+  }
+  @media (max-width:720px){
+    .gallery-docs{grid-template-columns:1fr}
+    .shot--doc .shot-btn img{height:420px}
+    .brand-plate{padding:26px 22px}
+    .brand-plate-logo{width:110px;height:110px;padding:8px}
+  }
+
   /* ===== FAQ ===== */
   .faq{max-width:900px;margin:0 auto}
   .faq-item{background:var(--white);border:1px solid var(--line-soft);border-radius:var(--radius);margin-bottom:12px;overflow:hidden;transition:border-color .2s ease,box-shadow .2s ease}
@@ -583,6 +670,7 @@
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#strengths">강점</a>
       <a href="#programs">프로그램</a>
+      <a href="#gallery">현장 사진</a>
       <a href="#process">이용 절차</a>
       <a href="#about">대표 소개</a>
       <a href="#faq">자주 묻는 질문</a>
@@ -609,6 +697,7 @@
     <ul>
       <li><a href="#strengths">브라보실버 강점</a></li>
       <li><a href="#programs">수업 프로그램</a></li>
+      <li><a href="#gallery">활동 현장 · 안내 자료</a></li>
       <li><a href="#process">이용 절차</a></li>
       <li><a href="#about">대표 소개</a></li>
       <li><a href="#faq">자주 묻는 질문</a></li>
@@ -859,6 +948,68 @@
       <div class="program-note">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 14.2 9l6.1.5-4.6 4 1.4 6-5.1-3.2-5.1 3.2 1.4-6-4.6-4L9.8 9z"/></svg>
         <span><strong>기관 맞춤 구성</strong> — 대상 인원과 일정, 어르신의 기호에 맞춰 프로그램과 강사를 매칭해 드립니다.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Gallery ================= -->
+  <section class="section" id="gallery">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">활동 현장 · 안내 자료</span>
+        <h2 class="section-title">사진으로 보는 브라보실버</h2>
+        <p class="section-lead">기관으로 찾아간 공연 현장과, 상담 때 보여 드리는 안내 자료입니다. 사진을 누르시면 크게 보실 수 있습니다.</p>
+      </div>
+
+      <div class="gallery-top">
+        <figure class="shot shot--main">
+          <button class="shot-btn" type="button" data-zoom-src="images/hoolala-volunteer.jpg" data-zoom-caption="2024년 훌랄라봉사단 · 혜명양로원 현장" aria-label="2024년 훌랄라봉사단 혜명양로원 현장 사진 크게 보기">
+            <img src="images/hoolala-volunteer.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="2024년 훌랄라봉사단 단원들이 혜명양로원 앞에서 단체 사진을 찍고 있는 모습" />
+            <span class="shot-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.2 16.2 4.3 4.3M11 8.6v4.8M8.6 11h4.8"/></svg>크게 보기</span>
+          </button>
+          <figcaption>
+            <span class="shot-tag">현장</span>
+            <strong>2024년 훌랄라봉사단 · 혜명양로원</strong>
+            <span>봉사단 단원들이 기관을 찾아 공연을 함께 준비하며 보낸 하루입니다.</span>
+          </figcaption>
+        </figure>
+
+        <div class="brand-plate">
+          <div class="brand-plate-logo">
+            <img src="images/brabo-logo.jpg" width="330" height="331" loading="lazy" decoding="async" alt="BRABO 로고 — 엄지척 그림 안에 BRABO 글자" />
+          </div>
+          <div>
+            <span class="shot-tag">브랜드 로고</span>
+            <h3>BRABO, 브라보실버</h3>
+            <p>엄지척 그림 안에 BRABO를 담은 브라보실버의 로고입니다. 홍보 전단과 인지음악 교재에도 같은 로고가 들어가 있습니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-docs">
+        <figure class="shot shot--doc">
+          <button class="shot-btn" type="button" data-zoom-src="images/bravo-flyer.jpg" data-zoom-caption="브라보실버 홍보 전단" aria-label="브라보실버 홍보 전단 크게 보기">
+            <img src="images/bravo-flyer.jpg" width="410" height="576" loading="lazy" decoding="async" alt="브라보실버 홍보 전단 — 우수한 강사진, 봉사단 공연, 다양한 맞춤형 수업, 생일상 대여와 상담 전화 010-3287-1007" />
+            <span class="shot-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.2 16.2 4.3 4.3M11 8.6v4.8M8.6 11h4.8"/></svg>크게 보기</span>
+          </button>
+          <figcaption>
+            <span class="shot-tag">안내 자료</span>
+            <strong>브라보실버 홍보 전단</strong>
+            <span>네 가지 강점과 상담 전화, 어르신이 계신 곳이면 어디든 찾아간다는 안내를 담았습니다.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="shot shot--doc">
+          <button class="shot-btn" type="button" data-zoom-src="images/bravo-music-cover.jpg" data-zoom-caption="-인지음악- 교재 표지" aria-label="인지음악 교재 표지 크게 보기">
+            <img src="images/bravo-music-cover.jpg" width="549" height="783" loading="lazy" decoding="async" alt="-인지음악- 교재 표지 — 책임감 있는 실버교육전문기관 율동·신체·인지·미술 브라보실버" />
+            <span class="shot-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.2 16.2 4.3 4.3M11 8.6v4.8M8.6 11h4.8"/></svg>크게 보기</span>
+          </button>
+          <figcaption>
+            <span class="shot-tag">수업 자료</span>
+            <strong>-인지음악- 교재 표지</strong>
+            <span>율동 · 신체 · 인지 · 미술을 담은 인지음악 교재입니다.</span>
+          </figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -1148,6 +1299,7 @@
       <nav class="footer-links" aria-label="바로가기">
         <a href="#strengths">강점</a>
         <a href="#programs">프로그램</a>
+        <a href="#gallery">현장 사진</a>
         <a href="#process">이용 절차</a>
         <a href="#about">대표 소개</a>
         <a href="#faq">자주 묻는 질문</a>
@@ -1177,6 +1329,15 @@
     문자 문의
   </a>
 </div>
+
+<dialog class="zoom" id="photoZoom" aria-labelledby="zoomCaption">
+  <button class="zoom-close" type="button" id="zoomClose">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    닫기
+  </button>
+  <img id="zoomImg" alt="" />
+  <p id="zoomCaption"></p>
+</dialog>
 
 <script>
 (function () {
@@ -1294,6 +1455,28 @@
           ? "문의 문구를 복사했습니다. 문자 앱에 붙여 넣어 주세요."
           : "복사가 되지 않으면 문구를 길게 눌러 직접 복사해 주세요.");
       }
+    });
+  }
+  /* ---- Photo zoom (활동 현장 · 안내 자료) ---- */
+  var zoom = document.getElementById("photoZoom");
+  var zoomImg = document.getElementById("zoomImg");
+  var zoomCaption = document.getElementById("zoomCaption");
+  var zoomClose = document.getElementById("zoomClose");
+  var zoomButtons = Array.prototype.slice.call(document.querySelectorAll("[data-zoom-src]"));
+
+  if (zoom && zoomImg && typeof zoom.showModal === "function") {
+    zoomButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var full = btn.querySelector("img");
+        zoomImg.src = btn.getAttribute("data-zoom-src");
+        zoomImg.alt = full ? full.alt : "";
+        zoomCaption.textContent = btn.getAttribute("data-zoom-caption") || "";
+        zoom.showModal();
+      });
+    });
+    zoomClose.addEventListener("click", function () { zoom.close(); });
+    zoom.addEventListener("click", function (e) {
+      if (e.target === zoom) zoom.close();
     });
   }
 })();
